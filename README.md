@@ -7,7 +7,7 @@ REDUCTO is a Rust command-line tool that reduces failure-inducing inputs while p
 Use a current stable Rust toolchain. Python 3 is needed for the bundled integration examples and process tests.
 
 ```sh
-cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.1.0
+cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.1.1
 reducto --version
 ```
 

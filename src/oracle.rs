@@ -156,11 +156,11 @@ impl ProcessOracle {
                 });
             }
         }
-        let mut child = command
-            .group()
-            .kill_on_drop(true)
-            .spawn()
-            .map_err(LaunchError::Io)?;
+        #[cfg(windows)]
+        let child = command.group().kill_on_drop(true).spawn();
+        #[cfg(unix)]
+        let child = command.group_spawn();
+        let mut child = child.map_err(LaunchError::Io)?;
         let limit = self.config.output_limit.unwrap_or(65536);
         let stdout = drain(child.inner().stdout.take().unwrap(), limit);
         let stderr = drain(child.inner().stderr.take().unwrap(), limit);

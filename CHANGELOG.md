@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Use native Unix process groups and Windows job objects when launching oracles.
+
 ## 0.1.0
 
 - Rust CLI and library with external signature oracles, validation, bounded output, process cleanup, and configurable trials.
