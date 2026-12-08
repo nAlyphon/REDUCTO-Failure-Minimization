@@ -1,0 +1,43 @@
+[
+  {
+    "id": "a",
+    "uci": "g1f3"
+  },
+  {
+    "id": "b",
+    "uci": "g8f6"
+  },
+  {
+    "id": "c",
+    "uci": "f3g1",
+    "requires": [
+      "a"
+    ]
+  },
+  {
+    "id": "d",
+    "uci": "f6g8",
+    "requires": [
+      "b"
+    ]
+  },
+  {
+    "id": "e",
+    "uci": "e2e4"
+  },
+  {
+    "id": "f",
+    "uci": "a7a6"
+  },
+  {
+    "id": "g",
+    "uci": "e4e5",
+    "requires": [
+      "e"
+    ]
+  },
+  {
+    "id": "h",
+    "uci": "d7d5"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "distant-bid",
+    "action": "limit",
+    "order_id": 9,
+    "side": "buy",
+    "price": 30,
+    "quantity": 8
+  },
+  {
+    "id": "ask",
+    "action": "limit",
+    "order_id": 23,
+    "side": "sell",
+    "price": 101,
+    "quantity": 2
+  },
+  {
+    "id": "fault",
+    "action": "inject"
+  },
+  {
+    "id": "cancel",
+    "requires": [
+      "distant-bid"
+    ],
+    "action": "cancel",
+    "order_id": 9
+  },
+  {
+    "id": "sweep",
+    "requires": [
+      "ask",
+      "fault"
+    ],
+    "action": "market",
+    "order_id": 89,
+    "side": "buy",
+    "quantity": 5
+  },
+  {
+    "id": "new-bid",
+    "action": "limit",
+    "order_id": 99,
+    "side": "buy",
+    "price": 29,
+    "quantity": 3
+  }
+]

@@ -1,0 +1,45 @@
+name: Verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cargo fmt --all -- --check
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - run: python research/reference.py
+      - run: python research/differential.py
+  counterexample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cargo build --locked
+      - name: Minimize and replay a synthetic regression
+        run: |
+          target/debug/reducto reduce fixtures/events.json --format events --strategy dependency-aware --oracle python --oracle-arg "$PWD/fixtures/oracle.py" --json-signature synthetic-trigger --output minimized.json --report reduction.json
+          target/debug/reducto replay minimized.json --oracle python --oracle-arg "$PWD/fixtures/oracle.py" --json-signature synthetic-trigger
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regression-counterexample
+          path: |
+            minimized.json
+            reduction.json

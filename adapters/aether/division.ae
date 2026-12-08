@@ -1,0 +1,8 @@
+fn noise(arg: Int) -> Int {
+    return arg * 42;
+}
+print(noise(5));
+let denominator = 0.0;
+print(56.0 + 2.0);
+print(1.0 / denominator);
+print(8);

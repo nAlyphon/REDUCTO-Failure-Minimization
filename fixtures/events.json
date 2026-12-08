@@ -1,0 +1,41 @@
+[
+  {
+    "id": "setup"
+  },
+  {
+    "id": "order",
+    "requires": [
+      "setup"
+    ]
+  },
+  {
+    "id": "cancel",
+    "requires": [
+      "order"
+    ]
+  },
+  {
+    "id": "unrelated"
+  },
+  {
+    "id": "sample",
+    "requires": [
+      "unrelated"
+    ]
+  },
+  {
+    "id": "trigger",
+    "requires": [
+      "setup"
+    ]
+  },
+  {
+    "id": "log",
+    "requires": [
+      "cancel"
+    ]
+  },
+  {
+    "id": "finish"
+  }
+]
