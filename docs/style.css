@@ -1,0 +1,31 @@
+:root{color-scheme:light;--text:#202020;--muted:#595959;--paper:#f5f4f0;--line:#c8c6c1;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(1060px,calc(100% - 2.5rem));margin:auto;padding-bottom:3rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.35rem 0;border-bottom:1px solid var(--text);font-size:.92rem}
+nav strong{letter-spacing:.15em}
+nav a{color:inherit;text-underline-offset:.25rem}
+header{margin:3.3rem 0 2.2rem}
+.eyebrow{font:600 .75rem ui-monospace,monospace;letter-spacing:.14em;color:var(--muted)}
+h1{font:normal clamp(3rem,9vw,6.6rem)/1 Georgia,serif;letter-spacing:-.06em;margin:.45rem 0 1rem}
+.intro{max-width:36rem;color:var(--muted)}
+.controls{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+select,button{font:inherit;color:inherit}
+select{max-width:100%;padding:.4rem;border:1px solid var(--text);background:var(--paper)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0 1.5rem;border-block:1px solid var(--text)}
+.metric{padding:.75rem .4rem}
+.metric strong{display:block;font:normal 1.55rem ui-monospace,monospace}
+.metric span,.caption{color:var(--muted);font-size:.85rem}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
+.panel{padding:1rem;border:1px solid var(--line);min-width:0}
+h2{font-size:1.1rem;margin:0 0 .75rem}
+.timeline{display:grid;gap:.2rem;max-height:21rem;overflow:auto}
+.timeline button{display:grid;grid-template-columns:3ch 1fr auto;gap:.75rem;text-align:left;background:transparent;border:1px solid transparent;padding:.35rem .45rem;font-size:.85rem;cursor:pointer}
+.timeline button[aria-pressed=true]{border-color:var(--text);background:#e5e3de}
+.timeline button:hover{border-color:var(--line)}
+#detail{border-top:1px solid var(--line);padding-top:.8rem;margin-bottom:0}
+#events{padding:0;list-style:none}
+#events li{display:flex;justify-content:space-between;gap:.5rem;padding:.38rem .55rem;border-bottom:1px solid var(--line);font: .85rem ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
+#events li.kept{color:#fff;background:#252525;border-color:#444}
+:focus-visible{outline:2px solid #333;outline-offset:3px}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}header{margin-top:2rem}}

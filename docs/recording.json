@@ -1,0 +1,1062 @@
+{
+  "reports": [
+    {
+      "format": "events",
+      "strategy": "ddmin",
+      "input_units": 8,
+      "input_bytes": 426,
+      "output_units": 2,
+      "output_bytes": 54,
+      "budget": 1000,
+      "workers": 1,
+      "elapsed_ms": 1156.3782,
+      "guarantee": "1-minimal among valid single deletions",
+      "baseline": {
+        "outcome": "reproduced",
+        "hits": 1,
+        "trials": 1,
+        "wilson95": null
+      },
+      "final_evaluation": {
+        "outcome": "reproduced",
+        "hits": 1,
+        "trials": 1,
+        "wilson95": null
+      },
+      "stats": {
+        "candidates": 50,
+        "oracle_executions": 12,
+        "cache_hits": 11,
+        "invalid": 29,
+        "uncertain": 0,
+        "accepted": 5
+      },
+      "steps": [
+        {
+          "phase": "subset",
+          "units": 4,
+          "bytes": 108,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 4,
+          "bytes": 131,
+          "retained_ids": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 131,
+          "retained_ids": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 108,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 52,
+          "retained_ids": [
+            0,
+            1
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 57,
+          "retained_ids": [
+            2,
+            3
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 80,
+          "retained_ids": [
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 52,
+          "retained_ids": [
+            6,
+            7
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 6,
+          "bytes": 187,
+          "retained_ids": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 6,
+          "bytes": 182,
+          "retained_ids": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 6,
+          "bytes": 159,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 6,
+          "bytes": 187,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 52,
+          "retained_ids": [
+            0,
+            1
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 57,
+          "retained_ids": [
+            2,
+            3
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 80,
+          "retained_ids": [
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 136,
+          "retained_ids": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 131,
+          "retained_ids": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 108,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 37,
+          "retained_ids": [
+            1
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 38,
+          "retained_ids": [
+            2
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 20,
+          "retained_ids": [
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 42,
+          "retained_ids": [
+            4
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 5,
+          "bytes": 172,
+          "retained_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 5,
+          "bytes": 151,
+          "retained_ids": [
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 5,
+          "bytes": 150,
+          "retained_ids": [
+            0,
+            1,
+            3,
+            4,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 37,
+          "retained_ids": [
+            1
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 20,
+          "retained_ids": [
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 42,
+          "retained_ids": [
+            4
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 135,
+          "retained_ids": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 114,
+          "retained_ids": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 20,
+          "retained_ids": [
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 42,
+          "retained_ids": [
+            4
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 3,
+          "bytes": 99,
+          "retained_ids": [
+            3,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 3,
+          "bytes": 95,
+          "retained_ids": [
+            0,
+            4,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 3,
+          "bytes": 73,
+          "retained_ids": [
+            0,
+            3,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 20,
+          "retained_ids": [
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 2,
+          "bytes": 58,
+          "retained_ids": [
+            3,
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 2,
+          "bytes": 54,
+          "retained_ids": [
+            0,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 39,
+          "retained_ids": [
+            5
+          ],
+          "outcome": "invalid",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        }
+      ]
+    },
+    {
+      "format": "events",
+      "strategy": "dependency-aware",
+      "input_units": 8,
+      "input_bytes": 426,
+      "output_units": 2,
+      "output_bytes": 54,
+      "budget": 1000,
+      "workers": 1,
+      "elapsed_ms": 1401.9849,
+      "guarantee": "closed-deletion local minimum",
+      "baseline": {
+        "outcome": "reproduced",
+        "hits": 1,
+        "trials": 1,
+        "wilson95": null
+      },
+      "final_evaluation": {
+        "outcome": "reproduced",
+        "hits": 1,
+        "trials": 1,
+        "wilson95": null
+      },
+      "stats": {
+        "candidates": 29,
+        "oracle_executions": 13,
+        "cache_hits": 18,
+        "invalid": 0,
+        "uncertain": 0,
+        "accepted": 3
+      },
+      "steps": [
+        {
+          "phase": "subset",
+          "units": 4,
+          "bytes": 108,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 108,
+          "retained_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 2,
+          "bytes": 52,
+          "retained_ids": [
+            0,
+            1
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 20,
+          "retained_ids": [
+            3
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 0,
+          "bytes": 2,
+          "retained_ids": [],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 3,
+          "bytes": 77,
+          "retained_ids": [
+            3,
+            4,
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 4,
+          "bytes": 106,
+          "retained_ids": [
+            0,
+            1,
+            5,
+            7
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 0,
+          "bytes": 2,
+          "retained_ids": [],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 3,
+          "bytes": 70,
+          "retained_ids": [
+            0,
+            5,
+            7
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 0,
+          "bytes": 2,
+          "retained_ids": [],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 17,
+          "retained_ids": [
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 2,
+          "bytes": 32,
+          "retained_ids": [
+            0,
+            7
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": false
+        },
+        {
+          "phase": "complement",
+          "units": 2,
+          "bytes": 54,
+          "retained_ids": [
+            0,
+            5
+          ],
+          "outcome": "reproduced",
+          "accepted": true,
+          "cached": false
+        },
+        {
+          "phase": "subset",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "subset",
+          "units": 0,
+          "bytes": 2,
+          "retained_ids": [],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 0,
+          "bytes": 2,
+          "retained_ids": [],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        },
+        {
+          "phase": "complement",
+          "units": 1,
+          "bytes": 16,
+          "retained_ids": [
+            0
+          ],
+          "outcome": "absent",
+          "accepted": false,
+          "cached": true
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "setup"
+    },
+    {
+      "id": "order",
+      "requires": [
+        "setup"
+      ]
+    },
+    {
+      "id": "cancel",
+      "requires": [
+        "order"
+      ]
+    },
+    {
+      "id": "unrelated"
+    },
+    {
+      "id": "sample",
+      "requires": [
+        "unrelated"
+      ]
+    },
+    {
+      "id": "trigger",
+      "requires": [
+        "setup"
+      ]
+    },
+    {
+      "id": "log",
+      "requires": [
+        "cancel"
+      ]
+    },
+    {
+      "id": "finish"
+    }
+  ]
+}

@@ -266,3 +266,19 @@ fn csv_preserves_header_and_quoted_field_boundaries() {
     .unwrap();
     assert_eq!(result.output, "label,value\ngoal,\"a,b\"\n");
 }
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(128))]
+    #[test]
+    fn malformed_structured_inputs_fail_cleanly_or_validate(text in ".{0,80}") {
+        for format in [Format::Json, Format::Csv, Format::Events, Format::Rust, Format::Chars, Format::Tokens] {
+            if let Ok(parsed) = Input::parse(format, &text) {
+                let serialized = parsed.render(&parsed.units).unwrap();
+                prop_assert!(parsed.valid(&parsed.units, &serialized));
+                if matches!(format, Format::Chars | Format::Tokens) {
+                    prop_assert_eq!(serialized, text.as_str());
+                }
+            }
+        }
+    }
+}

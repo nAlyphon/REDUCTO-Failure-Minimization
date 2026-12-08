@@ -68,3 +68,30 @@ fn json_failure_signature_is_exact() {
     assert_eq!(oracle.evaluate("cross-check"), Outcome::Reproduced);
     assert_eq!(oracle.evaluate("another"), Outcome::Absent);
 }
+
+#[test]
+fn validator_distinguishes_invalid_and_execution_error() {
+    let script = "import pathlib,sys; s=pathlib.Path(sys.argv[1]).read_text(); sys.exit(0 if s=='valid' else 1 if s=='invalid' else 2)";
+    let executable = python("").program;
+    let oracle = ProcessOracle::new(ProcessConfig {
+        exit_code: Some(0),
+        validator: Some(executable),
+        validator_args: vec!["-c".into(), script.into()],
+        ..python("pass")
+    })
+    .unwrap();
+    assert_eq!(oracle.evaluate("valid"), Outcome::Reproduced);
+    assert_eq!(oracle.evaluate("invalid"), Outcome::Invalid);
+    assert_eq!(oracle.evaluate("malfunction"), Outcome::ExecutionError);
+}
+
+#[cfg(windows)]
+#[test]
+fn windows_batch_oracle_is_rejected() {
+    let oracle = ProcessOracle::new(ProcessConfig {
+        exit_code: Some(0),
+        program: "verify.cmd".into(),
+        ..ProcessConfig::default()
+    });
+    assert!(oracle.is_err());
+}

@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{REDUCTO: Dependency-Aware and Adaptive\\Failure-Inducing Input Minimization\\for Complex Software Systems}
+\author{nAlyphon}
+\date{Version 0.1.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+REDUCTO searches for small inputs that reproduce a user-specified failure signature. The implementation combines externally evaluated predicates, order-preserving deletion, a prerequisite graph and format-specific simplification. On a synthetic 96-event trace, dependency closure removes 304 structurally invalid proposals while increasing oracle trials from 35 to 72. With a fixed 4 ms simulated oracle delay, eight workers reduce median wall time from 296.64 ms to 108.97 ms and increase trials from 69 to 96. We describe the limits of these measurements and distinguish global subsequence optimality, local minimality and empirical reproduction.
+\end{abstract}
+
+\section{Introduction and related work}
+A failure report is easier to investigate when its input is small enough to understand and replay. REDUCTO treats the tester as a parameter \cite{zeller}. Hierarchical Delta Debugging organizes deletion by a parse tree \cite{hdd}. C-Reduce uses domain transformations for compiler regressions \cite{creduce} and Perses uses syntactic information to guide program reduction \cite{perses}. Picire parallelizes delta debugging \cite{picire}. Lithium provides line-based reduction \cite{lithium}. Hypothesis shrinks generated examples using properties from a test \cite{hypothesis}. REDUCTO applies related techniques to a common signature protocol and explicit event dependency declarations. The experiment evaluates design choices within REDUCTO.
+
+\section{Objective and oracle}
+Let $E=(e_1,\ldots,e_n)$ be an ordered input. In the deletion setting a candidate retains an index set $I$ in original order. Let $B(I)$ be its serialization, $V(I)$ be the structural predicate and $F(B(I))$ be the oracle's classification. We seek a valid candidate with $F(B(I))=\text{reproduced}$ and minimize $(|I|,|B(I)|)$ lexicographically. Structured edits induce an additional neighborhood on serializations with the same retained units. Each accepted operation strictly reduces cost, yielding termination for finite operator enumeration under a finite trial budget.
+
+A candidate may be absent, invalid, timed out, errored or inconclusive. The accept condition may require a particular exit code, output pattern or exact JSON signature. Baseline trials validate the provided input and, when changed by serialization, its canonical representation. The optional validator runs before the failure oracle in a fresh trial directory. Output capture is bounded and the process-tree boundary depends on operating system support.
+
+\section{Classical and hierarchical reduction}
+At granularity $g$, ddmin tries $g$ contiguous subsets, then their complements. A successful subset resets granularity to two. A successful complement coarsens the next partition by one. An unsuccessful round doubles granularity up to the number of retained units. The final round checks the single-unit neighborhood. With a deterministic decisive oracle and adequate budget, completed ddmin certifies 1-minimality among valid single deletions. A nonmonotone predicate can yield a smaller, different reproducer even when all single deletions fail. Exhaustive search enumerates candidates by cardinality and then by bytes, up to 18 original units, and certifies the optimum over valid subsequences when all cheaper candidates are settled.
+
+JSON candidates are constructed through recursive member removal and primitive simplification. Rust candidates remove selected Tree-sitter subtrees or replace expressions with a literal and are reparsed before evaluation. The hierarchical strategy runs dependency-aware chunk reduction and then iterates legal deletion and structured simplification to a fixed point. Its certificate is confined to the supported neighborhood. Semantic checks are delegated to the oracle.
+
+\section{Dependencies and adaptive selection}
+An edge $u\to v$ means retaining $u$ requires retaining $v$. Removing $v$ removes every dependency ancestor encountered by walking reversed edges, including any member of its strongly connected component. This preserves prerequisites by construction. The dependency-aware ddmin variant applies this closure to partition proposals. Its terminal certificate concerns closed single deletions. Prerequisite rules can preserve relationships between remote elements but do not infer valid replay semantics.
+
+Adaptive search uses a UCB1-inspired priority \cite{ucb}. The two arms are closed deletion and structured simplification. An accepted operation earns $\log(1+b/\max(1,t))$ for $b$ bytes saved and $t$ trials spent. With no accepted operation the observed reward is zero. Arms are tried in score order. Both neighborhoods are checked before declaring a fixed point. The search state is nonstationary, so no standard bandit regret conclusion follows.
+
+\section{Parallel execution and flaky failures}
+A worker pool evaluates a bounded wave and chooses its first reproducing candidate in proposal order. Waves join before the next accepted step, avoiding races between competing edits. This can speculate on candidates the sequential engine would skip. A bounded FIFO cache is local to the invocation. It keys complete candidate bytes and records decisive outcomes for stable single-trial evaluation.
+
+For $N$ trials, the user specifies at least $K$ observed hits. Uncertain trials can prevent the engine from deciding the threshold. Decisive repeated trials receive a Wilson 95\% interval if every trial resolves. The interval concerns local observations under independent trials. It is not a familywise guarantee across the adaptively explored search. Repeated trials disable caching.
+
+\section{Methodology and results}
+Five repetitions per configuration were measured with the optimized Windows x64 build on an AMD Ryzen 7 7735HS. The locked compiler was rustc 1.100.1. Runs use budgets of 1,200 trials. The synthetic dependency workload varies size, prerequisite density and generator offset. Other cases include dense line requirements, nested JSON and a nonmonotone predicate. The release includes raw JSON and result scripts.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+96-event strategy & Retained & Trials & Invalid & Median ms\\
+\midrule
+ddmin & 7 & 35 & 304 & 1.20\\
+Dependency-aware & 7 & 72 & 0 & 1.38\\
+Adaptive & 7 & 87 & 0 & 5.34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The graph-aware method converts some proposals that would fail validation into viable but unsuccessful oracle trials. In the simulated 4 ms workload, four workers finish in 125.60 ms (2.36$\times$) and eight in 108.97 ms (2.72$\times$). These settings process 86 and 96 trials versus 69 for one worker. On the nonmonotone case, exhaustion retains one line versus two for ddmin. Nested JSON shrinks from 68 to 37 bytes with structured edits.
+
+\section{Case studies}
+An AETHER program intentionally divides by zero. The actual type checker and VM reduce the example from eight lines to two. A runner linked against AXIOM checks quantity conservation after an intentionally altered observation of a real partial market fill. The resulting trace retains three of six events. The CAISSA experiment compares actual perft counts with python-chess after legal UCI replay. The controlled one-node perturbation at a position with an en passant move yields a reduction from eight to four events. The reduced cases pass a fresh replay under their configured signatures. The AXIOM and CAISSA perturbations live in the experiment harness.
+
+\section{Threats, limitations and future work}
+The workload family and case studies cannot measure general effectiveness or establish superiority over other reducers. Real oracles vary in startup cost, state isolation, I/O and compute load. Only wall time was recorded. Counts of invalid candidates depend on whether checks occur in the core or the external validator. The prototype uses an in-memory cache, has no cross-wave cancellation, supports one Tree-sitter grammar, and provides no automated dependency inference. Future evaluations should add CPU and peak memory instrumentation, repeated flaky workloads with explicit randomization, and an external-tool baseline.
+
+\section{Conclusion}
+The experiments show a trade-off between invalid proposals and oracle work. Explicit prerequisite closure can guarantee the event membership rule for generated candidates, while parallel oracle evaluation exchanges additional trials for time in the latency simulation. The reported guarantees remain specific to the explored neighborhood and the configured oracle.
+
+\begin{thebibliography}{8}
+\bibitem{zeller} A. Zeller and R. Hildebrandt. Simplifying and isolating failure-inducing input. \emph{IEEE Transactions on Software Engineering}, 28(2), 2002.
+\bibitem{hdd} G. Misherghi and Z. Su. HDD: Hierarchical delta debugging. \emph{ICSE}, 2006.
+\bibitem{creduce} J. Regehr et al. Test-case reduction for C compiler bugs. \emph{PLDI}, 2012.
+\bibitem{perses} C. Sun et al. Perses: Syntax-guided program reduction. \emph{ICSE}, 2018.
+\bibitem{picire} R. Hodov\'an and contributors. \emph{Picire}. \href{https://github.com/renatahodovan/picire}{Project source}.
+\bibitem{lithium} Mozilla Security. \emph{Lithium}. \href{https://github.com/MozillaSecurity/lithium}{Project source}.
+\bibitem{hypothesis} HypothesisWorks. \emph{Hypothesis documentation}. \href{https://hypothesis.readthedocs.io/}{Project documentation}.
+\bibitem{ucb} P. Auer, N. Cesa-Bianchi and P. Fischer. Finite-time analysis of the multiarmed bandit problem. \emph{Machine Learning}, 47, 2002.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,33 @@
+{
+  "format": "events",
+  "strategy": "dependency-aware",
+  "input_units": 6,
+  "input_bytes": 713,
+  "output_units": 3,
+  "output_bytes": 217,
+  "budget": 1000,
+  "workers": 1,
+  "elapsed_ms": 2016.7885,
+  "guarantee": "closed-deletion local minimum",
+  "baseline": {
+    "outcome": "reproduced",
+    "hits": 1,
+    "trials": 1,
+    "wilson95": null
+  },
+  "final_evaluation": {
+    "outcome": "reproduced",
+    "hits": 1,
+    "trials": 1,
+    "wilson95": null
+  },
+  "stats": {
+    "candidates": 29,
+    "oracle_executions": 14,
+    "cache_hits": 17,
+    "invalid": 0,
+    "uncertain": 0,
+    "accepted": 2
+  },
+  "steps": []
+}

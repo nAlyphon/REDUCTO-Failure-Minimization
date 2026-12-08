@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REDUCTO · Reduction Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <main>
+    <nav><strong>REDUCTO</strong><a href="https://github.com/nAlyphon/REDUCTO-Failure-Minimization">Source on GitHub ↗</a></nav>
+    <header>
+      <p class="eyebrow">RECORDED EXPERIMENT</p>
+      <h1>Reduction Lab</h1>
+      <p class="intro">Follow a failing event trace through classical delta debugging and dependency-aware reduction. Both recordings use the same synthetic failure signature.</p>
+    </header>
+    <p id="status" role="status">Loading recorded evaluations…</p>
+    <section id="experiment" hidden>
+      <div class="controls">
+        <label for="strategy">Strategy</label>
+        <select id="strategy"></select>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <div class="layout">
+        <section class="panel">
+          <h2>Candidate evaluations</h2>
+          <div class="timeline" id="timeline" aria-label="Recorded candidate evaluations"></div>
+          <p id="detail" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>Input and prerequisites</h2>
+          <p class="caption">Highlighted rows belong to the selected candidate.</p>
+          <ol id="events"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

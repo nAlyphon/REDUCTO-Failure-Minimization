@@ -1,0 +1,11 @@
+ddmin/sparse/32         time:   [18.763 µs 18.947 µs 19.208 µs]
+Found 2 outliers among 15 measurements (13.33%)
+  2 (13.33%) high severe
+
+ddmin/sparse/128        time:   [53.275 µs 53.658 µs 54.204 µs]
+Found 1 outliers among 15 measurements (6.67%)
+  1 (6.67%) high mild
+
+ddmin/sparse/512        time:   [169.63 µs 170.66 µs 172.36 µs]
+Found 2 outliers among 15 measurements (13.33%)
+  2 (13.33%) high severe

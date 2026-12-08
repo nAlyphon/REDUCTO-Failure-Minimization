@@ -246,6 +246,18 @@ struct JsonResult {
 }
 
 fn resolve(path: &Path) -> Result<PathBuf> {
+    if cfg!(windows) {
+        let batch = path
+            .extension()
+            .and_then(|value| value.to_str())
+            .is_some_and(|value| {
+                value.eq_ignore_ascii_case("bat") || value.eq_ignore_ascii_case("cmd")
+            });
+        ensure!(
+            !batch,
+            "Windows batch files require a shell and cannot be oracle executables"
+        );
+    }
     if path.components().count() > 1 || path.exists() {
         let canonical =
             fs::canonicalize(path).with_context(|| format!("resolve {}", path.display()))?;
