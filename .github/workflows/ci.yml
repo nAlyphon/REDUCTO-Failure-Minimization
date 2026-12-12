@@ -25,6 +25,29 @@ jobs:
       - run: cargo build --locked --release
       - run: python research/reference.py
       - run: python research/differential.py
+      - name: Build and verify the Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $compilerSetup = Join-Path (Get-Location) 'target/innosetup-6.7.3.exe'
+          $compilerDir = Join-Path (Get-Location) 'target/inno-compiler'
+          Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe' -OutFile $compilerSetup
+          if ((Get-AuthenticodeSignature $compilerSetup).Status -ne 'Valid') {
+            throw 'Invalid Inno Setup signature.'
+          }
+          $arguments = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER','/NOICONS',('/DIR="' + $compilerDir + '"'))
+          $process = Start-Process -FilePath $compilerSetup -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) { throw "Inno Setup install failed: $($process.ExitCode)" }
+          ./packaging/build-windows.ps1 -Compiler (Join-Path $compilerDir 'ISCC.exe')
+          $installer = Get-ChildItem -Path target/installer -Filter '*.exe' | Select-Object -First 1
+          ./packaging/test-install.ps1 -Setup $installer.FullName -CheckPath
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: windows-installer
+          path: target/installer/
+          if-no-files-found: error
   counterexample:
     runs-on: ubuntu-latest
     steps:

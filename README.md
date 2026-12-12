@@ -2,12 +2,18 @@
 
 REDUCTO is a Rust command-line tool that reduces failure-inducing inputs while preserving a specified failure signature. Give it a failing input and an oracle. It proposes smaller candidates, checks their structure, and keeps only candidates that reproduce the configured outcome.
 
+## Windows installer
+
+Download the Windows x64 setup from [GitHub Releases](https://github.com/nAlyphon/REDUCTO-Failure-Minimization/releases). The guided installer lets you choose an installation directory and optionally adds `reducto` to your user PATH. REDUCTO is then used from the terminal.
+
+[Installation and uninstallation guide](docs/windows-install.md)
+
 ## Install
 
 Use a current stable Rust toolchain. Python 3 is needed for the bundled integration examples and process tests.
 
 ```sh
-cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.1.2
+cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.2.0
 reducto --version
 ```
 

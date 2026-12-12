@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Add a native Windows x64 installation wizard with a neutral gray palette, optional per-user PATH integration, and uninstall support.
+
 ## 0.1.2
 
 - Skip graph processing when there are no prerequisite edges. Build ddmin subsets from contiguous slices and generate complements only when needed.
