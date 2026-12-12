@@ -58,7 +58,14 @@ impl Dependencies {
         Ok(Self { graph })
     }
 
+    pub(crate) fn has_edges(&self) -> bool {
+        self.graph.edge_count() != 0
+    }
+
     pub fn valid(&self, units: &[Unit]) -> bool {
+        if !self.has_edges() {
+            return true;
+        }
         let ids: HashSet<_> = units.iter().map(|u| u.id).collect();
         self.graph.edge_indices().all(|edge| {
             let (dependent, prerequisite) = self.graph.edge_endpoints(edge).unwrap();

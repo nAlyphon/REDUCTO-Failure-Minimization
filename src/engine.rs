@@ -331,17 +331,23 @@ fn partition(current: &[Unit], groups: usize, complement: bool) -> Vec<Vec<Unit>
         .map(|group| {
             let start = group * current.len() / groups;
             let end = (group + 1) * current.len() / groups;
-            current
-                .iter()
-                .enumerate()
-                .filter(|(i, _)| (start..end).contains(i) != complement)
-                .map(|(_, item)| item.clone())
-                .collect()
+            if complement {
+                current[..start]
+                    .iter()
+                    .chain(&current[end..])
+                    .cloned()
+                    .collect()
+            } else {
+                current[start..end].to_vec()
+            }
         })
         .collect()
 }
 
 fn closed(input: &Input, current: &[Unit], proposals: Vec<Vec<Unit>>) -> Vec<Vec<Unit>> {
+    if !input.deps.has_edges() {
+        return proposals;
+    }
     proposals
         .into_iter()
         .map(|proposal| {
@@ -369,23 +375,23 @@ fn ddmin<O: Oracle>(
     let mut granularity = 2;
     while !current.is_empty() && !search.budget_limited {
         let n = granularity.min(current.len());
-        let subsets = partition(&current, n, false);
-        let complements = partition(&current, n, true);
-        let proposals = |items| {
+        let input = search.input;
+        let proposals = |complement| {
+            let items = partition(&current, n, complement);
             if dependencies {
-                closed(search.input, &current, items)
+                closed(input, &current, items)
             } else {
                 items
             }
         };
-        let subset = proposals(subsets);
-        let complement = proposals(complements);
-        if let Some(candidate) = search.first("subset", &current, subset, false)? {
+        if let Some(candidate) = search.first("subset", &current, proposals(false), false)? {
             current = candidate;
             granularity = 2;
         } else if search.budget_limited {
             break;
-        } else if let Some(candidate) = search.first("complement", &current, complement, false)? {
+        } else if let Some(candidate) =
+            search.first("complement", &current, proposals(true), false)?
+        {
             current = candidate;
             granularity = n.saturating_sub(1).max(2);
         } else if n < current.len() {

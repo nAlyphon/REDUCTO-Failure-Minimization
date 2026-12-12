@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Skip graph processing when there are no prerequisite edges. Build ddmin subsets from contiguous slices and generate complements only when needed.
+
 ## 0.1.1
 
 - Use native Unix process groups and Windows job objects when launching oracles.
