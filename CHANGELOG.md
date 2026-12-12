@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Skip graph processing when there are no prerequisite edges. Build ddmin subsets from contiguous slices and generate complements only when needed.
 
