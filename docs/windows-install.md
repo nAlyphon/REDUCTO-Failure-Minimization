@@ -1,6 +1,6 @@
 # Install REDUCTO on Windows
 
-Download `REDUCTO-Setup-v0.2.0-windows-x64.exe` from the [release page](https://github.com/nAlyphon/REDUCTO-Failure-Minimization/releases/tag/v0.2.0). The installer is a native Windows wizard and installs the Rust command-line executable and MIT license.
+Download `REDUCTO-Setup-v0.2.1-windows-x64.exe` from the [release page](https://github.com/nAlyphon/REDUCTO-Failure-Minimization/releases/tag/v0.2.1). The installer is a native Windows wizard and installs the Rust command-line executable and MIT license.
 
 1. Open setup and review the license.
 2. Choose an installation directory. The default is a per-user location under Local AppData.

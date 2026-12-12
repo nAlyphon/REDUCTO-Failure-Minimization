@@ -41,7 +41,21 @@ jobs:
           if ($process.ExitCode -ne 0) { throw "Inno Setup install failed: $($process.ExitCode)" }
           ./packaging/build-windows.ps1 -Compiler (Join-Path $compilerDir 'ISCC.exe')
           $installer = Get-ChildItem -Path target/installer -Filter '*.exe' | Select-Object -First 1
-          ./packaging/test-install.ps1 -Setup $installer.FullName -CheckPath
+          # Exercise a PATH with a trailing separator on this disposable runner.
+          $environment = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+          $hadPath = $environment.GetValueNames() -contains 'Path'
+          $original = $environment.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+          $kind = if ($hadPath) { $environment.GetValueKind('Path') } else { [Microsoft.Win32.RegistryValueKind]::ExpandString }
+          try {
+            $baseline = [string]$original
+            if (-not $baseline.EndsWith(';')) { $baseline += ';' }
+            $environment.SetValue('Path', $baseline, $kind)
+            ./packaging/test-install.ps1 -Setup $installer.FullName -CheckPath
+          } finally {
+            if ($hadPath) { $environment.SetValue('Path', $original, $kind) }
+            else { $environment.DeleteValue('Path', $false) }
+            $environment.Dispose()
+          }
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
         with:

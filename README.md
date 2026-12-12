@@ -13,7 +13,7 @@ Download the Windows x64 setup from [GitHub Releases](https://github.com/nAlypho
 Use a current stable Rust toolchain. Python 3 is needed for the bundled integration examples and process tests.
 
 ```sh
-cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.2.0
+cargo install --locked --git https://github.com/nAlyphon/REDUCTO-Failure-Minimization --tag v0.2.1
 reducto --version
 ```
 

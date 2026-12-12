@@ -1,5 +1,5 @@
 #ifndef MyAppVersion
-#define MyAppVersion "0.2.0"
+#define MyAppVersion "0.2.1"
 #endif
 
 [Setup]
@@ -107,9 +107,11 @@ begin
       First := False;
     end;
   until not More;
-  if Removed and (not RegWriteExpandStringValue(HKCU, 'Environment', 'Path', NewValue)) then begin
-    Log('Could not remove owned PATH entry.');
-    Exit;
+  if Removed then begin
+    if not RegWriteExpandStringValue(HKCU, 'Environment', 'Path', NewValue) then begin
+      Log('Could not remove owned PATH entry.');
+      Exit;
+    end;
   end;
   RegDeleteValue(HKCU, OwnerKey, OwnerValue);
 end;
@@ -124,7 +126,6 @@ begin
   if not RegQueryStringValue(HKCU, 'Environment', 'Path', OldValue) then OldValue := '';
   if ContainsPath(OldValue, Directory) then Exit;
   if OldValue = '' then NewValue := Directory
-  else if OldValue[Length(OldValue)] = ';' then NewValue := OldValue + Directory
   else NewValue := OldValue + ';' + Directory;
   if RegWriteExpandStringValue(HKCU, 'Environment', 'Path', NewValue) then begin
     if not RegWriteStringValue(HKCU, OwnerKey, OwnerValue, Directory) then begin

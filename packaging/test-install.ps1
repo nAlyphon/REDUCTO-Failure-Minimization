@@ -44,5 +44,8 @@ finally {
     }
 }
 if (Test-Path -LiteralPath (Join-Path $destination 'reducto.exe')) { throw 'CLI remains after uninstall.' }
-if ((ReadUserPath) -ne $prior) { throw 'User PATH was not restored.' }
+$after = ReadUserPath
+if ($after -ne $prior) {
+    throw "User PATH was not restored (before: $($prior.Length) characters; after: $($after.Length) characters)."
+}
 Write-Output 'Installer smoke test passed. CLI runs and uninstall restores PATH.'

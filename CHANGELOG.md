@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Preserve existing PATH separators when adding and removing the installation directory.
+
 ## 0.2.0
 
 - Add a native Windows x64 installation wizard with a neutral gray palette, optional per-user PATH integration, and uninstall support.
